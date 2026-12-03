@@ -1,17 +1,4 @@
 {
   "buildCommand": "npx payload migrate && npm run build",
-  "regions": [
-    "dub1"
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    }
-  ]
+  "regions": ["fra1"]
 }
