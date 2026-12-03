@@ -150,7 +150,7 @@ export default function FloatingCTA() {
                     Message reçu
                   </p>
                   <p style={{ fontSize: '0.80rem', color: '#788090', lineHeight: 1.65 }}>
-                    Maître Bitie vous recontactera dans les meilleurs délais.
+                    Maître BITIE vous recontactera dans les meilleurs délais.
                   </p>
                 </div>
               ) : (
@@ -159,7 +159,7 @@ export default function FloatingCTA() {
                     Votre situation juridique
                   </h3>
                   <p style={{ fontSize: '0.78rem', color: '#788090', margin: '0 0 24px', lineHeight: 1.60 }}>
-                    Décrivez brièvement votre besoin — Maître Bitie vous répond dans les meilleurs délais.
+                    Décrivez brièvement votre besoin — Maître BITIE vous répond dans les meilleurs délais.
                   </p>
 
                   <form onSubmit={handleSubmit} noValidate>
@@ -236,7 +236,7 @@ export default function FloatingCTA() {
                     </button>
 
                     <p style={{ fontSize: '0.65rem', color: '#788090', textAlign: 'center', lineHeight: 1.55, margin: 0 }}>
-                      Ces informations sont transmises à Maître Bitie dans le strict respect de votre vie privée. Vous disposez d&apos;un droit d&apos;accès, de rectification et de suppression de vos données.
+                      Ces informations sont transmises à Maître BITIE dans le strict respect de votre vie privée. Vous disposez d&apos;un droit d&apos;accès, de rectification et de suppression de vos données.
                     </p>
                   </form>
                 </>

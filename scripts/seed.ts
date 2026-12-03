@@ -23,6 +23,8 @@ const COORDONNEES = {
   telephone2: '+226 45 37 93 30',
   telephone2Libelle: 'Burkina Faso',
   email: 'akbitie.avocat@gmail.com',
+  adresse2Libelle: 'Burkina Faso',
+  adresse2: 'BP 251 OUAGA ZAD 10020\nOUAGADOUGOU',
 }
 
 /** Paragraphes de texte brut → contenu de l'éditeur de texte de Payload (Lexical). */

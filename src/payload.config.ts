@@ -34,7 +34,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     meta: {
-      titleSuffix: '— Administration Maître Bitie',
+      titleSuffix: '— Administration Maître BITIE',
     },
     components: {
       graphics: {

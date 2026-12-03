@@ -375,6 +375,14 @@ export interface Coordonnee {
   longitude?: number | null;
   adresseCarte?: string | null;
   /**
+   * Affiché au-dessus de l’adresse (section Contact) ou à côté (pied de page).
+   */
+  adresse2Libelle?: string | null;
+  /**
+   * Une ligne d’adresse par ligne (Entrée pour passer à la ligne). La carte du site reste celle de l’adresse ci-dessus.
+   */
+  adresse2?: string | null;
+  /**
    * Affiché tel que saisi, dans l’en-tête et sur tous les boutons « Appeler ».
    */
   telephone: string;
@@ -399,6 +407,8 @@ export interface CoordonneesSelect<T extends boolean = true> {
   latitude?: T;
   longitude?: T;
   adresseCarte?: T;
+  adresse2Libelle?: T;
+  adresse2?: T;
   telephone?: T;
   telephone2?: T;
   telephone2Libelle?: T;

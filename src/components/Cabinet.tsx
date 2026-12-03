@@ -19,7 +19,7 @@ export default function Cabinet({ ville }: { ville: string }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/bitie.png"
-                alt="Maître Abdoul Kader Bitie — Avocat"
+                alt="Maître Abdoul Kader BITIE — Avocat"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
               />
             </div>
@@ -51,7 +51,7 @@ export default function Cabinet({ ville }: { ville: string }) {
             </h2>
 
             <p style={{ fontSize: '0.88rem', color: '#788090', lineHeight: 1.80, margin: '0 0 1.2rem' }}>
-              Maître Abdoul Kader Bitie est docteur en droit international de l&apos;Université de Bordeaux (2016) et avocat diplômé de l&apos;EDA Aliénor (promo 2019). Il a prêté serment dans la foulée au Barreau de Bordeaux, puis au Barreau du Burkina Faso. Ce double ancrage académique et international nourrit une pratique attentive aux dimensions transfrontalières des dossiers.
+              Maître Abdoul Kader BITIE est docteur en droit international de l&apos;Université de Bordeaux (2016) et avocat diplômé de l&apos;EDA Aliénor (promo 2019). Il a prêté serment dans la foulée au Barreau de Bordeaux, puis au Barreau du Burkina Faso. Ce double ancrage académique et international nourrit une pratique attentive aux dimensions transfrontalières des dossiers.
             </p>
 
             <p style={{ fontSize: '0.88rem', color: '#788090', lineHeight: 1.80, margin: '0 0 1.2rem' }}>

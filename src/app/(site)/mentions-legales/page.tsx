@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'Mentions légales — Maître Abdoul Kader Bitie, Avocat',
-  description: 'Mentions légales du site de Maître Abdoul Kader Bitie, avocat au Barreau de Bordeaux et du Burkina Faso.',
+  title: 'Mentions légales — Maître Abdoul Kader BITIE, Avocat',
+  description: 'Mentions légales du site de Maître Abdoul Kader BITIE, avocat au Barreau de Bordeaux et du Burkina Faso.',
 }
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -40,9 +40,10 @@ export default async function MentionsLegales() {
         </div>
 
         <Section title="Éditeur du site">
-          <p style={{ margin: '0 0 0.4rem' }}>Maître Abdoul Kader Bitie</p>
+          <p style={{ margin: '0 0 0.4rem' }}>Maître Abdoul Kader BITIE</p>
           <p style={{ margin: '0 0 0.4rem' }}>Avocat inscrit au Barreau de Bordeaux et au Barreau du Burkina Faso</p>
           <p style={{ margin: '0 0 0.4rem' }}>{c.rue}{c.complement && `, ${c.complement}`} — {c.codePostal} {c.ville}</p>
+          {c.adresse2Lignes.length > 0 && <p style={{ margin: '0 0 0.4rem' }}>{c.adresse2Lignes.join(' — ')}{c.adresse2Libelle && ` (${c.adresse2Libelle})`}</p>}
           <p style={{ margin: '0 0 0.4rem' }}>Téléphone : {c.telephone}</p>
           <p style={{ margin: 0 }}>Email : <a href={`mailto:${c.email}`} style={{ color: '#5a7a96', textDecoration: 'none' }}>{c.email}</a></p>
         </Section>
@@ -68,7 +69,7 @@ export default async function MentionsLegales() {
 
         <Section title="Propriété intellectuelle">
           <p style={{ margin: 0 }}>
-            L'ensemble du contenu de ce site (textes, visuels, structure) est la propriété exclusive de Maître Abdoul Kader Bitie, sauf mention contraire. Toute reproduction, même partielle, est interdite sans autorisation préalable écrite.
+            L'ensemble du contenu de ce site (textes, visuels, structure) est la propriété exclusive de Maître Abdoul Kader BITIE, sauf mention contraire. Toute reproduction, même partielle, est interdite sans autorisation préalable écrite.
           </p>
         </Section>
 

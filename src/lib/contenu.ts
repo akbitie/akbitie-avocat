@@ -22,6 +22,9 @@ export type CoordonneesView = {
   tel2Href: string | null
   telephone2Libelle: string | null
   email: string
+  /** Seconde adresse (sans carte), ligne par ligne ; vide si non renseignée. */
+  adresse2Lignes: string[]
+  adresse2Libelle: string | null
   /** Carte OpenStreetMap à intégrer, si l'adresse a été localisée. */
   carte: string | null
 }
@@ -48,6 +51,8 @@ export const getCoordonnees = cache(async (): Promise<CoordonneesView> => {
     tel2Href: telephone2 ? lienTel(telephone2) : null,
     telephone2Libelle: texte(doc.telephone2Libelle) || null,
     email: texte(doc.email),
+    adresse2Lignes: texte(doc.adresse2).split(/\r?\n/).map((l) => l.trim()).filter(Boolean),
+    adresse2Libelle: texte(doc.adresse2Libelle) || null,
     carte: typeof doc.latitude === 'number' && typeof doc.longitude === 'number' ? urlCarte(doc.latitude, doc.longitude) : null,
   }
 })

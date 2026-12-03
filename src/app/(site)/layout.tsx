@@ -10,8 +10,8 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getCoordonnees()
   return {
-    title: "Maître Abdoul Kader Bitie — Avocat en droit des affaires, des successions, droit public et droit minier",
-    description: `Cabinet Abdoul Kader Bitie — Avocat inscrit au Barreau de Bordeaux et au Barreau du Burkina Faso : droit des affaires et fiscalité, successions, droit public des affaires, construction, droit minier. ${c.adresseLigne}. Tél : ${c.telephone}.`,
+    title: "Maître Abdoul Kader BITIE — Avocat en droit des affaires, des successions, droit public et droit minier",
+    description: `Cabinet Abdoul Kader BITIE — Avocat inscrit au Barreau de Bordeaux et au Barreau du Burkina Faso : droit des affaires et fiscalité, successions, droit public des affaires, construction, droit minier. ${c.adresseLigne}. Tél : ${c.telephone}.`,
   }
 }
 

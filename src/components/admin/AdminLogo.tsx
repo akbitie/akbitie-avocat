@@ -16,7 +16,7 @@ export function AdminLogo() {
     <span className="graphic-logo bitie-logo">
       <MonogrammeAdmin size={72} />
       <span className="bitie-logo__texte">
-        <span className="bitie-logo__nom">Maître Abdoul Kader Bitie</span>
+        <span className="bitie-logo__nom">Maître Abdoul Kader BITIE</span>
         <span className="bitie-logo__sous-titre">Administration du site</span>
       </span>
     </span>
