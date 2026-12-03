@@ -94,7 +94,7 @@ export default async function PolitiqueConfidentialite() {
 
         <Section title="Hébergement et transfert de données">
           <p style={{ margin: 0 }}>
-            Ce site est hébergé par Vercel Inc. (San Francisco, États-Unis). Les données transitant par le formulaire de contact peuvent être traitées sur des serveurs situés hors de l'Union européenne. Vercel est certifié conforme au cadre de protection des données EU-États-Unis.
+            Ce site est hébergé par Vercel Inc. (San Francisco, États-Unis). Les données transitant par le formulaire de contact peuvent être traitées sur des serveurs situés hors de l'Union européenne. Vercel est certifié conforme au cadre de protection des données EU-États-Unis. Les messages envoyés par le formulaire sont acheminés jusqu'au cabinet par le service d'envoi d'e-mails Resend ; ils ne sont pas conservés sur le site.
           </p>
         </Section>
 

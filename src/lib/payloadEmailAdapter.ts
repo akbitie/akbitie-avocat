@@ -2,7 +2,8 @@ import { Resend } from 'resend'
 import type { PayloadEmailAdapter } from 'payload'
 
 /** Expéditeur des e-mails du BO ; le domaine doit être vérifié dans le compte Resend. */
-const FROM = process.env.EMAIL_FROM || 'Maître BITIE <noreply@example.com>'
+export const EMAIL_FROM = process.env.EMAIL_FROM || 'Maître BITIE <noreply@example.com>'
+const FROM = EMAIL_FROM
 
 /**
  * Envoie les e-mails système de Payload (invitation d'un nouveau compte,

@@ -16,7 +16,11 @@ export default function FloatingCTA() {
   const [grown, setGrown] = useState(false)
   const [open, setOpen] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [erreur, setErreur] = useState('')
   const firstFieldRef = useRef<HTMLInputElement>(null)
+  // Heure d'ouverture du formulaire : un envoi quasi immédiat trahit un robot (voir /api/contact).
+  const ouvertA = useRef(0)
 
   useEffect(() => {
     const timer = setTimeout(() => setGrown(true), 8000)
@@ -25,6 +29,8 @@ export default function FloatingCTA() {
 
   useEffect(() => {
     if (open) {
+      ouvertA.current = Date.now()
+      setErreur('')
       document.body.style.overflow = 'hidden'
       setTimeout(() => firstFieldRef.current?.focus(), 80)
     } else {
@@ -45,13 +51,43 @@ export default function FloatingCTA() {
     return () => window.removeEventListener('open-contact-modal', handler)
   }, [])
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setSubmitted(true)
-    setTimeout(() => {
-      setOpen(false)
-      setTimeout(() => setSubmitted(false), 400)
-    }, 2800)
+    if (sending) return
+    const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>
+    if (!['prenom', 'nom', 'telephone', 'email'].every((k) => data[k]?.trim())) {
+      setErreur('Merci de remplir les champs marqués d’un astérisque.')
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+      setErreur('Adresse e-mail invalide.')
+      return
+    }
+    setErreur('')
+    setSending(true)
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, ouvertA: ouvertA.current }),
+      })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok || !json.ok) {
+        setErreur(json.message || 'L’envoi a échoué. Merci de réessayer ou d’appeler le cabinet.')
+        return
+      }
+      form.reset()
+      setSubmitted(true)
+      setTimeout(() => {
+        setOpen(false)
+        setTimeout(() => setSubmitted(false), 400)
+      }, 2800)
+    } catch {
+      setErreur('Connexion impossible. Merci de réessayer ou d’appeler le cabinet.')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -221,18 +257,31 @@ export default function FloatingCTA() {
                       />
                     </div>
 
+                    {/* Champ piège pour les robots : invisible et ignoré par les visiteurs. */}
+                    <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', overflow: 'hidden' }}>
+                      <label>Site web<input name="siteWeb" type="text" tabIndex={-1} autoComplete="off" /></label>
+                    </div>
+
+                    {erreur && (
+                      <p role="alert" style={{ fontSize: '0.74rem', color: '#a33a3a', margin: '0 0 12px', lineHeight: 1.5 }}>
+                        {erreur}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
+                      disabled={sending}
                       style={{
                         width: '100%', padding: '13px',
                         background: '#252b35', color: '#f3f4f6',
                         border: 'none', borderRadius: '8px',
                         fontSize: '0.80rem', fontWeight: 600,
-                        letterSpacing: '0.04em', cursor: 'pointer',
+                        letterSpacing: '0.04em', cursor: sending ? 'wait' : 'pointer',
+                        opacity: sending ? 0.7 : 1,
                         marginBottom: '16px',
                       }}
                     >
-                      Envoyer ma demande
+                      {sending ? 'Envoi en cours…' : 'Envoyer ma demande'}
                     </button>
 
                     <p style={{ fontSize: '0.65rem', color: '#788090', textAlign: 'center', lineHeight: 1.55, margin: 0 }}>
