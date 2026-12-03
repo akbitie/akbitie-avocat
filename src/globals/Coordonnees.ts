@@ -96,7 +96,7 @@ export const Coordonnees: GlobalConfig = {
           type: 'textarea',
           label: 'Adresse',
           admin: {
-            placeholder: 'BP 251 OUAGA ZAD 10020\nOUAGADOUGOU',
+            placeholder: 'BP 251\nOUAGA ZAD\n10020 OUAGADOUGOU',
             rows: 3,
             description: 'Une ligne d’adresse par ligne (Entrée pour passer à la ligne). La carte du site reste celle de l’adresse ci-dessus.',
           },
