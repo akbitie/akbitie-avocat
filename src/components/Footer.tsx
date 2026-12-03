@@ -11,6 +11,7 @@ function MonogramAKB({ color = 'currentColor' }: { color?: string }) {
   )
 }
 
+import React from 'react'
 import type { CoordonneesView } from '@/lib/contenu'
 
 export default function Footer({ c }: { c: CoordonneesView }) {
@@ -26,7 +27,7 @@ export default function Footer({ c }: { c: CoordonneesView }) {
               <MonogramAKB color="rgba(243,244,246,0.60)" />
               <div>
                 <div style={{ fontFamily: 'var(--font-playfair)', fontSize: '0.82rem', color: '#f3f4f6' }}>
-                  Maître Abdoul Kader Bitie
+                  Maître Abdoul Kader BITIE
                 </div>
                 <div style={{ fontSize: '0.52rem', letterSpacing: '0.18em', color: 'rgba(243,244,246,0.30)', textTransform: 'uppercase', marginTop: '1px' }}>
                   Avocat · Bordeaux & Burkina Faso
@@ -61,6 +62,10 @@ export default function Footer({ c }: { c: CoordonneesView }) {
               {c.rue}<br />
               {c.complement && <>{c.complement}<br /></>}
               {c.codePostal} {c.ville}<br />
+              {c.adresse2Lignes.length > 0 && <span style={{ display: 'block', margin: '0.5rem 0' }}>
+                {c.adresse2Lignes.map((ligne, i) => <React.Fragment key={i}>{i > 0 && <br />}{ligne}</React.Fragment>)}
+                {c.adresse2Libelle && <><br /><span style={{ color: 'rgba(243,244,246,0.30)' }}>{c.adresse2Libelle}</span></>}
+              </span>}
               <a href={c.telHref} style={{ color: 'rgba(243,244,246,0.40)', textDecoration: 'none' }}>{c.telephone}</a><br />
               {c.telephone2 && c.tel2Href && <>
                 <a href={c.tel2Href} style={{ color: 'rgba(243,244,246,0.30)', textDecoration: 'none' }}>{c.telephone2}</a>
@@ -74,7 +79,7 @@ export default function Footer({ c }: { c: CoordonneesView }) {
 
         <div style={{ borderTop: '1px solid rgba(243,244,246,0.05)', paddingTop: '1.8rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.8rem' }}>
           <div style={{ fontSize: '0.60rem', color: 'rgba(243,244,246,0.20)', letterSpacing: '0.06em' }}>
-            &copy; {year} Maître Abdoul Kader Bitie — Avocat inscrit aux Barreaux de Bordeaux et du Burkina Faso
+            &copy; {year} Maître Abdoul Kader BITIE — Avocat inscrit aux Barreaux de Bordeaux et du Burkina Faso
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.4rem', flexWrap: 'wrap' }}>
             <a href="/mentions-legales" style={{ fontSize: '0.60rem', color: 'rgba(243,244,246,0.25)', letterSpacing: '0.06em', textDecoration: 'none' }}>

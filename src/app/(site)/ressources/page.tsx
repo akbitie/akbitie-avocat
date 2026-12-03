@@ -2,8 +2,8 @@ import { getArticles } from '@/lib/contenu'
 import { domaineLabel } from '@/lib/domaines'
 
 export const metadata = {
-  title: 'Ressources juridiques — Maître Abdoul Kader Bitie, Avocat',
-  description: "Articles pratiques en droit des affaires, droit des successions, droit public, construction et droit minier rédigés par Maître Abdoul Kader Bitie, avocat au Barreau de Bordeaux et du Burkina Faso.",
+  title: 'Ressources juridiques — Maître Abdoul Kader BITIE, Avocat',
+  description: "Articles pratiques en droit des affaires, droit des successions, droit public, construction et droit minier rédigés par Maître Abdoul Kader BITIE, avocat au Barreau de Bordeaux et du Burkina Faso.",
 }
 
 export default async function RessourcesPage() {
@@ -22,7 +22,7 @@ export default async function RessourcesPage() {
             Comprendre vos droits
           </h1>
           <p style={{ fontSize: '0.85rem', color: '#788090', lineHeight: 1.70, maxWidth: '540px', margin: 0 }}>
-            Des articles pratiques rédigés par Maître Bitie pour vous aider à mieux appréhender les situations courantes en droit des affaires, des successions, droit public, construction et droit minier.
+            Des articles pratiques rédigés par Maître BITIE pour vous aider à mieux appréhender les situations courantes en droit des affaires, des successions, droit public, construction et droit minier.
           </p>
         </div>
 

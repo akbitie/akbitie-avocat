@@ -20,7 +20,7 @@ export default function Citation() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
           <div style={{ width: '32px', height: '1px', background: '#5a7a96' }} />
           <span style={{ fontSize: '0.62rem', letterSpacing: '0.20em', color: '#5a7a96', textTransform: 'uppercase' }}>
-            Maître Abdoul Kader Bitie
+            Maître Abdoul Kader BITIE
           </span>
           <div style={{ width: '32px', height: '1px', background: '#5a7a96' }} />
         </div>

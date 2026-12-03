@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'Politique de confidentialité — Maître Abdoul Kader Bitie, Avocat',
-  description: 'Politique de confidentialité et traitement des données personnelles du site de Maître Abdoul Kader Bitie.',
+  title: 'Politique de confidentialité — Maître Abdoul Kader BITIE, Avocat',
+  description: 'Politique de confidentialité et traitement des données personnelles du site de Maître Abdoul Kader BITIE.',
 }
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -41,7 +41,7 @@ export default async function PolitiqueConfidentialite() {
 
         <Section title="Responsable du traitement">
           <p style={{ margin: 0 }}>
-            Maître Abdoul Kader Bitie, avocat au Barreau de Bordeaux et au Barreau du Burkina Faso, {c.adresseLigne} — <a href={`mailto:${c.email}`} style={{ color: '#5a7a96', textDecoration: 'none' }}>{c.email}</a>.
+            Maître Abdoul Kader BITIE, avocat au Barreau de Bordeaux et au Barreau du Burkina Faso, {c.adresseLigne}{c.adresse2Lignes.length > 0 && <> et {c.adresse2Lignes.join(' ')}{c.adresse2Libelle && ` (${c.adresse2Libelle})`}</>} — <a href={`mailto:${c.email}`} style={{ color: '#5a7a96', textDecoration: 'none' }}>{c.email}</a>.
           </p>
         </Section>
 

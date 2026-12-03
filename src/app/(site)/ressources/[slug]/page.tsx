@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const article = await getArticle(slug)
   if (!article) return {}
   return {
-    title: `${article.title} — Maître Abdoul Kader Bitie, Avocat`,
+    title: `${article.title} — Maître Abdoul Kader BITIE, Avocat`,
     description: article.excerpt,
   }
 }
@@ -62,7 +62,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             Besoin d&apos;un conseil personnalisé ?
           </div>
           <p style={{ fontSize: '0.82rem', color: 'rgba(243,244,246,0.70)', lineHeight: 1.65, margin: '0 0 1.5rem' }}>
-            Chaque situation est unique. Maître Bitie vous accompagne pour analyser votre dossier et défendre vos droits avec rigueur.
+            Chaque situation est unique. Maître BITIE vous accompagne pour analyser votre dossier et défendre vos droits avec rigueur.
           </p>
           <a href={c.telHref} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#5a7a96', color: '#f3f4f6', padding: '0.85rem 1.8rem', textDecoration: 'none', fontSize: '0.68rem', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
             Prendre rendez-vous

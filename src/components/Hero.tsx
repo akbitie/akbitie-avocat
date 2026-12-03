@@ -6,7 +6,7 @@ export default function Hero({ ville, rue, telHref }: { ville: string; rue: stri
 
       <div className="hero-img" style={{ position: 'absolute', inset: '-10%', width: '120%', height: '120%' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/hero.png" alt={`Cabinet Bitie — Avocat à ${ville}`} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
+        <img src="/hero.png" alt={`Cabinet BITIE — Avocat à ${ville}`} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
       </div>
 
       <div style={{
@@ -35,7 +35,7 @@ export default function Hero({ ville, rue, telHref }: { ville: string; rue: stri
             }}>
               Maître<br />
               Abdoul Kader<br />
-              <em style={{ color: '#5a7a96', fontStyle: 'italic' }}>Bitie</em>
+              <em style={{ color: '#5a7a96', fontStyle: 'italic' }}>BITIE</em>
             </h1>
           </div>
 

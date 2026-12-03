@@ -105,6 +105,12 @@ export async function DashboardWidget({ permissions, req }: WidgetProps) {
               <br />
               {coordonnees.codePostal} {coordonnees.ville}
               <br />
+              {coordonnees.adresse2 ? (
+                <>
+                  {String(coordonnees.adresse2).split(/\r?\n/).join(' ')}
+                  <br />
+                </>
+              ) : null}
               {coordonnees.telephone}
               {coordonnees.telephone2 ? (
                 <>

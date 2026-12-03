@@ -4,7 +4,7 @@ import Script from 'next/script'
 import './gate.css'
 
 export const metadata: Metadata = {
-  title: 'Accès à l’administration — Maître Bitie',
+  title: 'Accès à l’administration — Maître BITIE',
   robots: { index: false, follow: false },
 }
 

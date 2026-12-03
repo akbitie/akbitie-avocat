@@ -79,6 +79,32 @@ export const Coordonnees: GlobalConfig = {
     },
     {
       type: 'collapsible',
+      label: 'Seconde adresse (sans carte)',
+      admin: {
+        description:
+          'Par exemple le cabinet ou la boîte postale au Burkina Faso. Affichée dans la section Contact, le pied de page et les pages légales, sans carte. Laisser l’adresse vide pour ne rien afficher.',
+      },
+      fields: [
+        {
+          name: 'adresse2Libelle',
+          type: 'text',
+          label: 'Intitulé',
+          admin: { placeholder: 'Burkina Faso', description: 'Affiché au-dessus de l’adresse (section Contact) ou à côté (pied de page).' },
+        },
+        {
+          name: 'adresse2',
+          type: 'textarea',
+          label: 'Adresse',
+          admin: {
+            placeholder: 'BP 251 OUAGA ZAD 10020\nOUAGADOUGOU',
+            rows: 3,
+            description: 'Une ligne d’adresse par ligne (Entrée pour passer à la ligne). La carte du site reste celle de l’adresse ci-dessus.',
+          },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
       label: 'Téléphone et e-mail',
       fields: [
         {

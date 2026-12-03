@@ -1,3 +1,4 @@
+import React from 'react'
 import type { CoordonneesView } from '@/lib/contenu'
 
 export default function Contact({ c }: { c: CoordonneesView }) {
@@ -8,7 +9,7 @@ export default function Contact({ c }: { c: CoordonneesView }) {
 
           <div style={{ position: 'relative', overflow: 'hidden', minHeight: '360px', borderRadius: '2px' }}>
             {c.carte && <iframe
-              title={`Localisation cabinet Bitie — ${c.ville}`}
+              title={`Localisation cabinet BITIE — ${c.ville}`}
               src={c.carte}
               style={{ width: '100%', height: '100%', minHeight: '360px', border: 'none', position: 'absolute', inset: 0, filter: 'hue-rotate(200deg) saturate(0.7) brightness(0.85)' }}
               loading="lazy"
@@ -33,12 +34,26 @@ export default function Contact({ c }: { c: CoordonneesView }) {
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
                 </svg>
                 <div>
-                  <div style={{ fontSize: '0.62rem', letterSpacing: '0.18em', color: 'rgba(243,244,246,0.35)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>Adresse</div>
+                  <div style={{ fontSize: '0.62rem', letterSpacing: '0.18em', color: 'rgba(243,244,246,0.35)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>{c.adresse2Lignes.length > 0 ? `Adresse — ${c.ville}` : 'Adresse'}</div>
                   <div style={{ fontSize: '0.82rem', color: '#f3f4f6', lineHeight: 1.55 }}>
                     {c.rue}<br />{c.complement && <>{c.complement}<br /></>}{c.codePostal} {c.ville}
                   </div>
                 </div>
               </div>
+
+              {c.adresse2Lignes.length > 0 && (
+                <div style={{ display: 'flex', gap: '1.2rem', alignItems: 'flex-start' }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5a7a96" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginTop: '2px', flexShrink: 0 }}>
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <div>
+                    <div style={{ fontSize: '0.62rem', letterSpacing: '0.18em', color: 'rgba(243,244,246,0.35)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>{c.adresse2Libelle ? `Adresse — ${c.adresse2Libelle}` : 'Seconde adresse'}</div>
+                    <div style={{ fontSize: '0.82rem', color: '#f3f4f6', lineHeight: 1.55 }}>
+                      {c.adresse2Lignes.map((ligne, i) => <React.Fragment key={i}>{i > 0 && <br />}{ligne}</React.Fragment>)}
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div style={{ display: 'flex', gap: '1.2rem', alignItems: 'flex-start' }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5a7a96" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginTop: '2px', flexShrink: 0 }}>

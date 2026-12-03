@@ -39,7 +39,7 @@ export default function Honoraires() {
             </h2>
 
             <p style={{ fontSize: '0.88rem', color: 'rgba(243,244,246,0.60)', lineHeight: 1.80, margin: '0 0 1.2rem' }}>
-              Les honoraires sont librement fixés en accord avec le client, en fonction de la nature du dossier, de sa complexité et du temps à y consacrer. Maître Bitie s&apos;engage à une information claire et préalable sur les coûts prévisibles.
+              Les honoraires sont librement fixés en accord avec le client, en fonction de la nature du dossier, de sa complexité et du temps à y consacrer. Maître BITIE s&apos;engage à une information claire et préalable sur les coûts prévisibles.
             </p>
             <p style={{ fontSize: '0.88rem', color: 'rgba(243,244,246,0.60)', lineHeight: 1.80, margin: 0 }}>
               Une provision sur honoraires peut être demandée en début de mission. Des facilités de paiement peuvent être accordées selon les situations.

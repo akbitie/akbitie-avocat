@@ -15,7 +15,7 @@ const domaines = [
     id: 'public',
     icon: '/travail.svg',
     titre: 'Droit public des affaires',
-    description: "Contrats publics, marchés publics, concessions, partenariats public-privé, responsabilité de la puissance publique. Maître Bitie accompagne les opérateurs économiques dans leurs relations avec les personnes publiques et les défend devant les juridictions administratives.",
+    description: "Contrats publics, marchés publics, concessions, partenariats public-privé, responsabilité de la puissance publique. Maître BITIE accompagne les opérateurs économiques dans leurs relations avec les personnes publiques et les défend devant les juridictions administratives.",
   },
   {
     id: 'construction',
