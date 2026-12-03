@@ -24,7 +24,7 @@ const COORDONNEES = {
   telephone2Libelle: 'Burkina Faso',
   email: 'akbitie.avocat@gmail.com',
   adresse2Libelle: 'Burkina Faso',
-  adresse2: 'BP 251\nOUAGA ZAD\n10020 OUAGADOUGOU',
+  adresse2: 'BP 251\nOuaga ZAD\n10020 Ouagadougou',
 }
 
 /** Paragraphes de texte brut → contenu de l'éditeur de texte de Payload (Lexical). */
