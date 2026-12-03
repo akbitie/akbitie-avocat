@@ -8,12 +8,14 @@ import Ressources from '@/components/Ressources'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import FloatingCTA from '@/components/FloatingCTA'
+import { getArticles, getCoordonnees } from '@/lib/contenu'
 
-export default function Home() {
+export default async function Home() {
+  const [c, articles] = await Promise.all([getCoordonnees(), getArticles(6)])
   return (
     <>
-      <Hero /><StatsBar /><Cabinet /><Domaines /><Citation />
-      <Honoraires /><Ressources /><Contact /><Footer />
+      <Hero ville={c.ville} rue={c.rue} telHref={c.telHref} /><StatsBar telephone={c.telephone} /><Cabinet ville={c.ville} /><Domaines /><Citation />
+      <Honoraires /><Ressources articles={articles} /><Contact c={c} /><Footer c={c} />
       <FloatingCTA />
     </>
   )

@@ -16,8 +16,10 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 )
 
 import React from 'react'
+import { getCoordonnees } from '@/lib/contenu'
 
-export default function PolitiqueConfidentialite() {
+export default async function PolitiqueConfidentialite() {
+  const c = await getCoordonnees()
   return (
     <main style={{ background: '#f3f4f6', minHeight: '100vh', paddingTop: '120px', paddingBottom: '7rem' }}>
       <div style={{ maxWidth: '720px', margin: '0 auto', padding: '0 24px' }}>
@@ -39,7 +41,7 @@ export default function PolitiqueConfidentialite() {
 
         <Section title="Responsable du traitement">
           <p style={{ margin: 0 }}>
-            Maître Abdoul Kader Bitie, avocat au Barreau de Bordeaux et au Barreau du Burkina Faso, 37 rue Colonel Grandier-Vazeille, 33000 Bordeaux — <a href="mailto:akbitie.avocat@gmail.com" style={{ color: '#5a7a96', textDecoration: 'none' }}>akbitie.avocat@gmail.com</a>.
+            Maître Abdoul Kader Bitie, avocat au Barreau de Bordeaux et au Barreau du Burkina Faso, {c.adresseLigne} — <a href={`mailto:${c.email}`} style={{ color: '#5a7a96', textDecoration: 'none' }}>{c.email}</a>.
           </p>
         </Section>
 
@@ -85,7 +87,7 @@ export default function PolitiqueConfidentialite() {
           </ul>
           <p style={{ margin: 0 }}>
             Pour exercer ces droits, adressez votre demande par email à{' '}
-            <a href="mailto:akbitie.avocat@gmail.com" style={{ color: '#5a7a96', textDecoration: 'none' }}>akbitie.avocat@gmail.com</a>
+            <a href={`mailto:${c.email}`} style={{ color: '#5a7a96', textDecoration: 'none' }}>{c.email}</a>
             {' '}ou par courrier à l'adresse du cabinet. Vous pouvez également introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" style={{ color: '#5a7a96', textDecoration: 'none' }}>www.cnil.fr</a>).
           </p>
         </Section>

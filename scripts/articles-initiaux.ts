@@ -1,3 +1,7 @@
+/**
+ * Les huit articles de la maquette d'origine, chargés dans l'administration par
+ * scripts/seed.ts. Une fois chargés, ils se modifient dans l'administration, plus ici.
+ */
 export interface Article {
   slug: string
   title: string
@@ -8,15 +12,7 @@ export interface Article {
   content: string[]
 }
 
-export const domainLabels: Record<string, string> = {
-  affaires: 'Droit des affaires et fiscalité',
-  successions: 'Droit des successions',
-  public: 'Droit public des affaires',
-  construction: 'Droit de la construction et droit immobilier',
-  minier: 'Droit minier',
-}
-
-export const articles: Article[] = [
+export const ARTICLES_INITIAUX: Article[] = [
   {
     slug: 'creation-societe-choix-forme-juridique',
     title: "Créer une société : comment choisir la bonne forme juridique",
@@ -108,11 +104,3 @@ export const articles: Article[] = [
     ],
   },
 ]
-
-export function getAllArticles(): Article[] {
-  return articles
-}
-
-export function getArticleBySlug(slug: string): Article | undefined {
-  return articles.find(a => a.slug === slug)
-}

@@ -2,23 +2,40 @@
   "name": "bitie-avocat",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
+    "predev": "payload generate:importmap",
     "dev": "next dev --port 3111",
+    "prebuild": "payload generate:importmap",
     "build": "next build",
-    "start": "next start --port 3111",
-    "lint": "next lint"
+    "start": "next start --port ${PORT:-3111}",
+    "lint": "next lint",
+    "payload": "payload",
+    "generate:types": "payload generate:types",
+    "seed": "node --env-file-if-exists=.env node_modules/.bin/tsx scripts/seed.ts"
   },
   "dependencies": {
-    "next": "16.2.10",
+    "@payloadcms/db-postgres": "3.94.2",
+    "@payloadcms/db-sqlite": "3.94.2",
+    "@payloadcms/next": "3.94.2",
+    "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/translations": "3.94.2",
+    "@payloadcms/ui": "3.94.2",
+    "@tailwindcss/postcss": "^4",
+    "graphql": "^16.14.2",
+    "next": "15.3.9",
+    "payload": "3.94.2",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "tailwindcss": "^4",
-    "@tailwindcss/postcss": "^4"
+    "resend": "^6.32.1",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4"
   },
   "devDependencies": {
-    "typescript": "^5",
     "@types/node": "^20",
     "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "@types/react-dom": "^19",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
   }
 }

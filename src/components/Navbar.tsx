@@ -16,7 +16,7 @@ export function MonogramAKB({ color = 'currentColor', size = 36 }: { color?: str
   )
 }
 
-export default function Navbar() {
+export default function Navbar({ telephone, telHref }: { telephone: string; telHref: string }) {
   const pathname = usePathname()
   const isHome = pathname === '/'
   const [scrolled, setScrolled] = useState(false)
@@ -75,13 +75,13 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href="tel:+33614573726" style={{
+          <a href={telHref} style={{
             fontSize: '0.68rem', letterSpacing: '0.14em', textTransform: 'uppercase',
             color: ctaColor, background: ctaBg,
             padding: '0.6rem 1.4rem', textDecoration: 'none',
             transition: 'background 0.35s ease, color 0.35s ease',
           }}>
-            06 14 57 37 26
+            {telephone}
           </a>
         </div>
 
@@ -114,9 +114,9 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href="tel:+33614573726" onClick={() => setMenuOpen(false)}
+          <a href={telHref} onClick={() => setMenuOpen(false)}
             style={{ display: 'block', marginTop: '1rem', padding: '0.8rem 1.2rem', background: '#252b35', color: '#f3f4f6', fontSize: '0.68rem', letterSpacing: '0.14em', textTransform: 'uppercase', textDecoration: 'none', textAlign: 'center' }}>
-            06 14 57 37 26
+            {telephone}
           </a>
         </div>
       )}

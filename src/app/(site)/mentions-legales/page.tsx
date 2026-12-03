@@ -16,8 +16,10 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 )
 
 import React from 'react'
+import { getCoordonnees } from '@/lib/contenu'
 
-export default function MentionsLegales() {
+export default async function MentionsLegales() {
+  const c = await getCoordonnees()
   return (
     <main style={{ background: '#f3f4f6', minHeight: '100vh', paddingTop: '120px', paddingBottom: '7rem' }}>
       <div style={{ maxWidth: '720px', margin: '0 auto', padding: '0 24px' }}>
@@ -40,9 +42,9 @@ export default function MentionsLegales() {
         <Section title="Éditeur du site">
           <p style={{ margin: '0 0 0.4rem' }}>Maître Abdoul Kader Bitie</p>
           <p style={{ margin: '0 0 0.4rem' }}>Avocat inscrit au Barreau de Bordeaux et au Barreau du Burkina Faso</p>
-          <p style={{ margin: '0 0 0.4rem' }}>37 rue Colonel Grandier-Vazeille — 33000 Bordeaux</p>
-          <p style={{ margin: '0 0 0.4rem' }}>Téléphone : +33 6 14 57 37 26</p>
-          <p style={{ margin: 0 }}>Email : <a href="mailto:akbitie.avocat@gmail.com" style={{ color: '#5a7a96', textDecoration: 'none' }}>akbitie.avocat@gmail.com</a></p>
+          <p style={{ margin: '0 0 0.4rem' }}>{c.rue}{c.complement && `, ${c.complement}`} — {c.codePostal} {c.ville}</p>
+          <p style={{ margin: '0 0 0.4rem' }}>Téléphone : {c.telephone}</p>
+          <p style={{ margin: 0 }}>Email : <a href={`mailto:${c.email}`} style={{ color: '#5a7a96', textDecoration: 'none' }}>{c.email}</a></p>
         </Section>
 
         <Section title="Hébergement">
@@ -79,7 +81,7 @@ export default function MentionsLegales() {
         <Section title="Données personnelles">
           <p style={{ margin: 0 }}>
             Les données collectées via le formulaire de contact sont utilisées exclusivement pour répondre à votre demande. Elles ne sont ni cédées ni revendues à des tiers. Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Pour exercer ces droits, contactez :{' '}
-            <a href="mailto:akbitie.avocat@gmail.com" style={{ color: '#5a7a96', textDecoration: 'none' }}>akbitie.avocat@gmail.com</a>.
+            <a href={`mailto:${c.email}`} style={{ color: '#5a7a96', textDecoration: 'none' }}>{c.email}</a>.
           </p>
         </Section>
 

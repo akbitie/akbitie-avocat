@@ -11,7 +11,9 @@ function MonogramAKB({ color = 'currentColor' }: { color?: string }) {
   )
 }
 
-export default function Footer() {
+import type { CoordonneesView } from '@/lib/contenu'
+
+export default function Footer({ c }: { c: CoordonneesView }) {
   const year = new Date().getFullYear()
 
   return (
@@ -56,11 +58,15 @@ export default function Footer() {
           <div>
             <div style={{ fontSize: '0.55rem', letterSpacing: '0.20em', color: '#5a7a96', textTransform: 'uppercase', marginBottom: '1rem' }}>Coordonnées</div>
             <div style={{ fontSize: '0.72rem', color: 'rgba(243,244,246,0.40)', lineHeight: 1.80 }}>
-              37 rue Colonel Grandier-Vazeille<br />
-              33000 Bordeaux<br />
-              <a href="tel:+33614573726" style={{ color: 'rgba(243,244,246,0.40)', textDecoration: 'none' }}>+33 6 14 57 37 26</a><br />
-              <a href="tel:+22645379330" style={{ color: 'rgba(243,244,246,0.30)', textDecoration: 'none' }}>+226 45 37 93 30</a><br />
-              <a href="mailto:akbitie.avocat@gmail.com" style={{ color: 'rgba(243,244,246,0.40)', textDecoration: 'none' }}>akbitie.avocat@gmail.com</a>
+              {c.rue}<br />
+              {c.complement && <>{c.complement}<br /></>}
+              {c.codePostal} {c.ville}<br />
+              <a href={c.telHref} style={{ color: 'rgba(243,244,246,0.40)', textDecoration: 'none' }}>{c.telephone}</a><br />
+              {c.telephone2 && c.tel2Href && <>
+                <a href={c.tel2Href} style={{ color: 'rgba(243,244,246,0.30)', textDecoration: 'none' }}>{c.telephone2}</a>
+                {c.telephone2Libelle && <span style={{ color: 'rgba(243,244,246,0.25)' }}> ({c.telephone2Libelle})</span>}<br />
+              </>}
+              <a href={`mailto:${c.email}`} style={{ color: 'rgba(243,244,246,0.40)', textDecoration: 'none' }}>{c.email}</a>
             </div>
           </div>
 

@@ -1,4 +1,4 @@
-export default function Cabinet() {
+export default function Cabinet({ ville }: { ville: string }) {
   return (
     <section id="cabinet" style={{ background: '#f3f4f6', padding: '7rem 0' }}>
       <div className="max-w-6xl mx-auto px-6">
@@ -59,7 +59,7 @@ export default function Cabinet() {
             </p>
 
             <p style={{ fontSize: '0.88rem', color: '#788090', lineHeight: 1.80, margin: 0 }}>
-              Installé au cœur de Bordeaux, le cabinet reçoit sur rendez-vous et accompagne ses clients aussi bien en conseil qu&apos;en contentieux, devant toutes les juridictions compétentes en France comme à l&apos;international.
+              Installé au cœur de {ville}, le cabinet reçoit sur rendez-vous et accompagne ses clients aussi bien en conseil qu&apos;en contentieux, devant toutes les juridictions compétentes en France comme à l&apos;international.
             </p>
           </div>
         </div>

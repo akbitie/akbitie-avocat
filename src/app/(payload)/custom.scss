@@ -1,0 +1,321 @@
+// Habillage de l'administration aux couleurs du site (bleu ardoise #5a7a96,
+// anthracite #252b35), sur le modèle de Teledok et Capitello.
+//
+// Payload construit sa palette d'accent (liens, focus, badges « publié »…) à
+// partir de l'échelle --color-success-50 → 950 : la remplacer par une
+// déclinaison de l'accent du site rebrande l'interface sans toucher aux
+// composants.
+@layer payload-default {
+  :root {
+    --color-success-50: #f3f5f8;
+    --color-success-100: #dde4e9;
+    --color-success-150: #ced8e0;
+    --color-success-200: #c0ccd7;
+    --color-success-250: #b1c0ce;
+    --color-success-300: #a3b5c4;
+    --color-success-350: #94a9bb;
+    --color-success-400: #869db2;
+    --color-success-450: #7791a9;
+    --color-success-500: #69869f;
+    --color-success-550: #5a7a96;
+    --color-success-600: #516e88;
+    --color-success-650: #486279;
+    --color-success-700: #40566b;
+    --color-success-750: #374a5c;
+    --color-success-800: #2e3f4e;
+    --color-success-850: #25333f;
+    --color-success-900: #1d2731;
+    --color-success-950: #141b22;
+  }
+}
+
+// Logo de l'écran de connexion : monogramme AKB et nom du cabinet.
+@layer payload-default {
+  .bitie-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    color: #252b35;
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+  }
+
+  .bitie-logo__texte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .bitie-logo__nom {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .bitie-logo__sous-titre {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5a7a96;
+  }
+
+  .bitie-icon {
+    display: inline-flex;
+    width: 100%;
+    height: 100%;
+    color: #5a7a96;
+
+    svg {
+      overflow: visible;
+    }
+  }
+
+  html[data-theme='dark'] .bitie-logo {
+    color: #f3f4f6;
+  }
+}
+
+// Tableau de bord (src/components/admin/DashboardWidget.tsx) : articles à
+// gauche, coordonnées à droite.
+@layer payload-default {
+  .bitie-dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: 'articles coordonnees';
+    gap: 1.25rem;
+  }
+
+  .bitie-widget--articles {
+    grid-area: articles;
+  }
+
+  // Spécificité (0,0,2,0) volontairement au-dessus du .card de Payload.
+  .bitie-dashboard .bitie-widget {
+    box-sizing: border-box;
+    border-radius: var(--style-radius-l, 12px);
+    border: 1px solid var(--theme-success-250);
+    background: linear-gradient(135deg, var(--theme-success-50), var(--theme-elevation-0) 70%);
+  }
+
+  .bitie-widget--hero {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 1.75rem 2rem;
+  }
+
+  .bitie-widget__badge {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    padding: 14px;
+    border-radius: 50%;
+    background: var(--theme-success-150);
+    color: var(--theme-success-700);
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .bitie-widget__badge--sm {
+    width: 44px;
+    height: 44px;
+    padding: 11px;
+  }
+
+  .bitie-widget__body {
+    flex: 1 1 300px;
+    min-width: 200px;
+  }
+
+  .bitie-widget__title {
+    margin: 0 0 0.35rem;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: var(--theme-elevation-900);
+  }
+
+  .bitie-widget__text {
+    margin: 0 0 1rem;
+    max-width: 46em;
+    color: var(--theme-elevation-600);
+  }
+
+  .bitie-widget__stats {
+    display: flex;
+    gap: 1.75rem;
+  }
+
+  .bitie-widget__stat {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      font-size: 1.5rem;
+      line-height: 1.2;
+      color: var(--theme-success-600);
+    }
+
+    span {
+      font-size: 0.8rem;
+      color: var(--theme-elevation-500);
+    }
+  }
+
+  .bitie-widget__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    min-width: 13.5rem;
+
+    .btn {
+      margin: 0;
+      justify-content: center;
+    }
+  }
+
+  // Coordonnées : repart du .card de Payload (zone cliquable plein cadre).
+  .bitie-dashboard .bitie-widget--card {
+    grid-area: coordonnees;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1.5rem 1.5rem 1.75rem;
+
+    &:hover {
+      border-color: var(--theme-success-400);
+    }
+
+    .card__title {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--theme-elevation-900);
+    }
+
+    .bitie-widget__text {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .card__click {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .bitie-widget__lien {
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--theme-success-600);
+  }
+
+  @media (max-width: 1024px) {
+    .bitie-dashboard {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'articles'
+        'coordonnees';
+    }
+  }
+
+  // Structure du tableau de bord figée côté config : pas de réagencement
+  // ni de suppression de blocs depuis l'interface.
+  .dashboard-breadcrumb-select {
+    pointer-events: none;
+
+    .rs__indicators,
+    .rs__dropdown-indicator,
+    .rs__menu {
+      display: none !important;
+    }
+
+    .rs__control {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      min-height: 0;
+      cursor: default;
+    }
+  }
+
+  .dashboard-breadcrumb-dropdown__editing,
+  .widget-wrapper__controls,
+  .widget-wrapper__size-btn,
+  .widget-wrapper__delete-btn {
+    display: none !important;
+  }
+}
+
+// Aperçu de la carte dans « Coordonnées » (src/components/admin/ApercuCarte.tsx).
+@layer payload-default {
+  .bitie-carte {
+    margin-bottom: var(--spacing-field, 1.5rem);
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 280px;
+      border: 1px solid var(--theme-elevation-150);
+      border-radius: var(--style-radius-m, 6px);
+    }
+  }
+
+  .bitie-carte__label {
+    margin-bottom: 0.5rem;
+    color: var(--theme-elevation-800);
+  }
+
+  .bitie-carte__aide {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--theme-elevation-500);
+  }
+}
+
+// Bandeau « Environnement local » (src/components/admin/LocalEnvBanner.tsx).
+@layer payload-default {
+  .bitie-local-banner {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0.6rem 1.25rem;
+    background: #5a7a96;
+    color: #fff;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: center;
+
+    strong {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  }
+}
+
+// Menu latéral teinté, repère de la page active aux couleurs du site.
+@layer payload-default {
+  .nav {
+    background: linear-gradient(180deg, var(--theme-success-100), var(--theme-elevation-0) 70%);
+    border-right-color: var(--theme-success-250);
+  }
+
+  .nav__link-indicator {
+    background: var(--theme-success-550);
+  }
+}

@@ -1,20 +1,13 @@
-import { getAllArticles } from '@/lib/articles'
-
-const domainLabels: Record<string, string> = {
-  affaires: 'Droit des affaires et fiscalité',
-  successions: 'Droit des successions',
-  public: 'Droit public des affaires',
-  construction: 'Droit de la construction',
-  minier: 'Droit minier',
-}
+import { getArticles } from '@/lib/contenu'
+import { domaineLabel } from '@/lib/domaines'
 
 export const metadata = {
-  title: 'Ressources juridiques — Maître Abdoul Kader Bitie, Avocat Bordeaux',
+  title: 'Ressources juridiques — Maître Abdoul Kader Bitie, Avocat',
   description: "Articles pratiques en droit des affaires, droit des successions, droit public, construction et droit minier rédigés par Maître Abdoul Kader Bitie, avocat au Barreau de Bordeaux et du Burkina Faso.",
 }
 
-export default function RessourcesPage() {
-  const articles = getAllArticles()
+export default async function RessourcesPage() {
+  const articles = await getArticles()
 
   return (
     <main style={{ background: '#f3f4f6', minHeight: '100vh', paddingTop: '120px', paddingBottom: '7rem' }}>
@@ -39,7 +32,7 @@ export default function RessourcesPage() {
               style={{ display: 'block', textDecoration: 'none', border: '1px solid rgba(37,43,53,0.08)', background: '#fff', transition: 'border-color 0.2s ease' }}>
               <div style={{ padding: '2rem 1.8rem 1.8rem' }}>
                 <div style={{ display: 'inline-block', fontSize: '0.55rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#5a7a96', border: '1px solid rgba(90,122,150,0.35)', padding: '0.25rem 0.65rem', marginBottom: '1.2rem' }}>
-                  {domainLabels[article.domain] ?? article.domain}
+                  {domaineLabel(article.domain)}
                 </div>
                 <h2 style={{ fontFamily: 'var(--font-playfair)', fontSize: '1rem', fontWeight: 400, color: '#252b35', margin: '0 0 0.9rem', lineHeight: 1.40 }}>
                   {article.title}

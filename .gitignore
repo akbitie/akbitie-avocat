@@ -19,3 +19,10 @@
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# payload — base SQLite locale (dev) ; en production : Postgres
+/payload.db*
+/src/app/(payload)/BO/importMap.js
+
+# liaison avec le projet Vercel (propre à chaque poste)
+.vercel

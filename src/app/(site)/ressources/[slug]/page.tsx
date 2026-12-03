@@ -1,31 +1,25 @@
-import { getAllArticles, getArticleBySlug } from '@/lib/articles'
 import { notFound } from 'next/navigation'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import { getArticle, getArticles, getCoordonnees } from '@/lib/contenu'
+import { domaineLabel } from '@/lib/domaines'
 
-const domainLabels: Record<string, string> = {
-  affaires: 'Droit des affaires et fiscalité',
-  successions: 'Droit des successions',
-  public: 'Droit public des affaires',
-  construction: 'Droit de la construction',
-  minier: 'Droit minier',
-}
-
-export function generateStaticParams() {
-  return getAllArticles().map(a => ({ slug: a.slug }))
+export async function generateStaticParams() {
+  return (await getArticles()).map(a => ({ slug: a.slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const article = getArticleBySlug(slug)
+  const article = await getArticle(slug)
   if (!article) return {}
   return {
-    title: `${article.title} — Maître Abdoul Kader Bitie, Avocat Bordeaux`,
+    title: `${article.title} — Maître Abdoul Kader Bitie, Avocat`,
     description: article.excerpt,
   }
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const article = getArticleBySlug(slug)
+  const [article, c] = await Promise.all([getArticle(slug), getCoordonnees()])
   if (!article) notFound()
 
   return (
@@ -41,7 +35,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </a>
 
           <div style={{ display: 'inline-block', fontSize: '0.55rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#5a7a96', border: '1px solid rgba(90,122,150,0.35)', padding: '0.25rem 0.65rem', marginBottom: '1.5rem' }}>
-            {domainLabels[article.domain] ?? article.domain}
+            {domaineLabel(article.domain)}
           </div>
 
           <h1 style={{ fontFamily: 'var(--font-playfair)', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 400, color: '#252b35', margin: '0 0 1.2rem', lineHeight: 1.18 }}>
@@ -60,9 +54,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
 
         <div style={{ borderTop: '1px solid rgba(37,43,53,0.10)', paddingTop: '2.5rem', marginBottom: '3.5rem' }}>
-          {article.content.map((para, i) => (
-            <p key={i} style={{ fontSize: '0.88rem', color: '#3a3530', lineHeight: 1.85, margin: '0 0 1.4rem' }}>{para}</p>
-          ))}
+          {article.content && <RichText data={article.content} className="article-texte" />}
         </div>
 
         <div style={{ background: '#252b35', padding: '2.5rem', borderLeft: '4px solid #5a7a96' }}>
@@ -72,7 +64,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <p style={{ fontSize: '0.82rem', color: 'rgba(243,244,246,0.70)', lineHeight: 1.65, margin: '0 0 1.5rem' }}>
             Chaque situation est unique. Maître Bitie vous accompagne pour analyser votre dossier et défendre vos droits avec rigueur.
           </p>
-          <a href="tel:+33614573726" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#5a7a96', color: '#f3f4f6', padding: '0.85rem 1.8rem', textDecoration: 'none', fontSize: '0.68rem', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+          <a href={c.telHref} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#5a7a96', color: '#f3f4f6', padding: '0.85rem 1.8rem', textDecoration: 'none', fontSize: '0.68rem', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
             Prendre rendez-vous
           </a>
         </div>

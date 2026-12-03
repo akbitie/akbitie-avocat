@@ -1,15 +1,7 @@
-import { getAllArticles } from '@/lib/articles'
+import type { ArticleView } from '@/lib/contenu'
+import { domaineLabel } from '@/lib/domaines'
 
-const domainLabels: Record<string, string> = {
-  affaires: 'Droit des affaires et fiscalité',
-  successions: 'Droit des successions',
-  public: 'Droit public des affaires',
-  construction: 'Droit de la construction',
-  minier: 'Droit minier',
-}
-
-export default function Ressources() {
-  const articles = getAllArticles().slice(0, 6)
+export default function Ressources({ articles }: { articles: ArticleView[] }) {
 
   return (
     <section id="ressources" style={{ background: '#fff', padding: '7rem 0' }}>
@@ -31,6 +23,11 @@ export default function Ressources() {
           </p>
         </div>
 
+        {articles.length === 0 && (
+          <p style={{ textAlign: 'center', fontSize: '0.82rem', color: '#788090', margin: '0 0 3.5rem' }}>
+            Les premiers articles seront publiés prochainement.
+          </p>
+        )}
         <div className="md:grid-cols-3" style={{ display: 'grid', gap: '1.5rem', marginBottom: '3.5rem' }}>
           {articles.map(article => (
             <a key={article.slug} href={`/ressources/${article.slug}`} className="ressource-card"
@@ -41,7 +38,7 @@ export default function Ressources() {
                   textTransform: 'uppercase', color: '#5a7a96',
                   border: '1px solid rgba(90,122,150,0.35)', padding: '0.25rem 0.65rem', marginBottom: '1.2rem',
                 }}>
-                  {domainLabels[article.domain] ?? article.domain}
+                  {domaineLabel(article.domain)}
                 </div>
                 <h3 style={{ fontFamily: 'var(--font-playfair)', fontSize: '0.95rem', fontWeight: 400, color: '#252b35', margin: '0 0 0.9rem', lineHeight: 1.40 }}>
                   {article.title}

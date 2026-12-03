@@ -75,3 +75,19 @@
 
 .article-body p { font-size: 0.88rem; line-height: 1.85; color: #3a3530; margin-bottom: 1.2rem; }
 .article-body h2 { font-family: var(--font-playfair); font-size: 1.15rem; font-weight: 400; color: #252b35; margin: 2rem 0 0.8rem; }
+
+/* Texte des articles de « Ressources juridiques », saisi dans l'administration
+   (éditeur de texte de Payload) : src/app/(site)/ressources/[slug]/page.tsx. */
+.article-texte { font-size: 0.88rem; color: #3a3530; line-height: 1.85; }
+.article-texte p { margin: 0 0 1.4rem; }
+.article-texte h2 { font-family: var(--font-playfair); font-weight: 400; font-size: 1.35rem; color: #252b35; line-height: 1.3; margin: 2.6rem 0 1rem; }
+.article-texte h3 { font-family: var(--font-playfair); font-weight: 400; font-size: 1.1rem; color: #252b35; line-height: 1.35; margin: 2rem 0 0.8rem; }
+.article-texte ul, .article-texte ol { margin: 0 0 1.4rem; padding-left: 1.4rem; }
+.article-texte ul { list-style: disc; }
+.article-texte ol { list-style: decimal; }
+.article-texte li { margin-bottom: 0.4rem; }
+.article-texte blockquote { margin: 0 0 1.4rem; padding-left: 1.2rem; border-left: 3px solid #5a7a96; color: #788090; font-style: italic; }
+.article-texte a { color: #5a7a96; text-decoration: underline; text-underline-offset: 2px; }
+.article-texte strong { font-weight: 600; color: #252b35; }
+.article-texte hr { border: none; border-top: 1px solid rgba(37,43,53,0.10); margin: 2.4rem 0; }
+.article-texte > :last-child { margin-bottom: 0; }

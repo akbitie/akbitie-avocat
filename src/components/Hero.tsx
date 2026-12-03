@@ -1,12 +1,12 @@
 import { MonogramAKB } from './Navbar'
 
-export default function Hero() {
+export default function Hero({ ville, rue, telHref }: { ville: string; rue: string; telHref: string }) {
   return (
     <section style={{ position: 'relative', height: '100vh', minHeight: '640px', overflow: 'hidden', background: '#141820' }}>
 
       <div className="hero-img" style={{ position: 'absolute', inset: '-10%', width: '120%', height: '120%' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/hero.png" alt="Cabinet Bitie — Avocat à Bordeaux" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
+        <img src="/hero.png" alt={`Cabinet Bitie — Avocat à ${ville}`} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
       </div>
 
       <div style={{
@@ -44,11 +44,11 @@ export default function Hero() {
             Droit public des affaires · Droit de la construction · Droit minier
           </p>
           <p style={{ fontSize: '0.72rem', color: 'rgba(243,244,246,0.30)', letterSpacing: '0.06em', margin: '0 0 3rem' }}>
-            Cabinet situé au cœur de Bordeaux — 37 rue Colonel Grandier-Vazeille
+            Cabinet situé au cœur de {ville} — {rue}
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <a href="tel:+33614573726" style={{
+            <a href={telHref} style={{
               display: 'inline-flex', alignItems: 'center', gap: '0.55rem',
               background: '#5a7a96', color: '#f3f4f6',
               textDecoration: 'none', fontSize: '0.70rem',

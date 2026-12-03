@@ -1,16 +1,18 @@
-export default function Contact() {
+import type { CoordonneesView } from '@/lib/contenu'
+
+export default function Contact({ c }: { c: CoordonneesView }) {
   return (
     <section id="contact" style={{ background: '#252b35', padding: '7rem 0' }}>
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid-2col" style={{ gap: '4rem', alignItems: 'center' }}>
 
           <div style={{ position: 'relative', overflow: 'hidden', minHeight: '360px', borderRadius: '2px' }}>
-            <iframe
-              title="Localisation cabinet Bitie — Bordeaux"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=-0.5945%2C44.8218%2C-0.5845%2C44.8318&layer=mapnik&marker=44.8268%2C-0.5895"
+            {c.carte && <iframe
+              title={`Localisation cabinet Bitie — ${c.ville}`}
+              src={c.carte}
               style={{ width: '100%', height: '100%', minHeight: '360px', border: 'none', position: 'absolute', inset: 0, filter: 'hue-rotate(200deg) saturate(0.7) brightness(0.85)' }}
               loading="lazy"
-            />
+            />}
           </div>
 
           <div>
@@ -33,7 +35,7 @@ export default function Contact() {
                 <div>
                   <div style={{ fontSize: '0.62rem', letterSpacing: '0.18em', color: 'rgba(243,244,246,0.35)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>Adresse</div>
                   <div style={{ fontSize: '0.82rem', color: '#f3f4f6', lineHeight: 1.55 }}>
-                    37 rue Colonel Grandier-Vazeille<br />33000 Bordeaux
+                    {c.rue}<br />{c.complement && <>{c.complement}<br /></>}{c.codePostal} {c.ville}
                   </div>
                 </div>
               </div>
@@ -44,8 +46,12 @@ export default function Contact() {
                 </svg>
                 <div>
                   <div style={{ fontSize: '0.62rem', letterSpacing: '0.18em', color: 'rgba(243,244,246,0.35)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>Téléphone</div>
-                  <a href="tel:+33614573726" style={{ fontSize: '0.82rem', color: '#f3f4f6', textDecoration: 'none' }}>+33 6 14 57 37 26</a><br />
-                  <a href="tel:+22645379330" style={{ fontSize: '0.82rem', color: 'rgba(243,244,246,0.60)', textDecoration: 'none' }}>+226 45 37 93 30</a>
+                  <a href={c.telHref} style={{ fontSize: '0.82rem', color: '#f3f4f6', textDecoration: 'none' }}>{c.telephone}</a>
+                  {c.telephone2 && c.tel2Href && <>
+                    <br />
+                    <a href={c.tel2Href} style={{ fontSize: '0.82rem', color: 'rgba(243,244,246,0.60)', textDecoration: 'none' }}>{c.telephone2}</a>
+                    {c.telephone2Libelle && <span style={{ fontSize: '0.72rem', color: 'rgba(243,244,246,0.40)' }}> ({c.telephone2Libelle})</span>}
+                  </>}
                 </div>
               </div>
 
@@ -56,7 +62,7 @@ export default function Contact() {
                 </svg>
                 <div>
                   <div style={{ fontSize: '0.62rem', letterSpacing: '0.18em', color: 'rgba(243,244,246,0.35)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>Courriel</div>
-                  <a href="mailto:akbitie.avocat@gmail.com" style={{ fontSize: '0.82rem', color: '#f3f4f6', textDecoration: 'none' }}>akbitie.avocat@gmail.com</a>
+                  <a href={`mailto:${c.email}`} style={{ fontSize: '0.82rem', color: '#f3f4f6', textDecoration: 'none' }}>{c.email}</a>
                 </div>
               </div>
 
@@ -64,7 +70,7 @@ export default function Contact() {
 
             <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid rgba(243,244,246,0.08)' }}>
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <a href="tel:+33614573726" style={{
+                <a href={c.telHref} style={{
                   display: 'inline-flex', alignItems: 'center', gap: '0.6rem',
                   background: '#5a7a96', color: '#f3f4f6',
                   padding: '1rem 2.2rem', textDecoration: 'none',
@@ -72,7 +78,7 @@ export default function Contact() {
                 }}>
                   Appeler le cabinet
                 </a>
-                <a href="mailto:akbitie.avocat@gmail.com" style={{
+                <a href={`mailto:${c.email}`} style={{
                   display: 'inline-flex', alignItems: 'center',
                   border: '1px solid rgba(243,244,246,0.25)', color: 'rgba(243,244,246,0.70)',
                   padding: '1rem 2.2rem', textDecoration: 'none',

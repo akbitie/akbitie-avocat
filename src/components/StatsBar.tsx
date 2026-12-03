@@ -1,9 +1,9 @@
-export default function StatsBar() {
+export default function StatsBar({ telephone }: { telephone: string }) {
   const stats = [
     { value: 'Docteur en droit', label: 'Université de Bordeaux · 2016' },
     { value: 'Double barreau', label: 'Bordeaux & Burkina Faso' },
     { value: 'Bilingue FR / EN', label: 'Conseil en français et anglais' },
-    { value: '06 14 57 37 26', label: 'Contact direct' },
+    { value: telephone, label: 'Contact direct' },
   ]
 
   return (
