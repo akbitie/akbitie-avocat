@@ -7,13 +7,24 @@ export default function Contact({ c }: { c: CoordonneesView }) {
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid-2col" style={{ gap: '4rem', alignItems: 'center' }}>
 
-          <div style={{ position: 'relative', overflow: 'hidden', minHeight: '360px', borderRadius: '2px' }}>
-            {c.carte && <iframe
-              title={`Localisation cabinet BITIE — ${c.ville}`}
-              src={c.carte}
-              style={{ width: '100%', height: '100%', minHeight: '360px', border: 'none', position: 'absolute', inset: 0, filter: 'hue-rotate(200deg) saturate(0.7) brightness(0.85)' }}
-              loading="lazy"
-            />}
+          <div>
+            {/* La bande du bas de la carte OSM (« Signaler un problème », « Faire un don ») est masquée :
+                l'iframe dépasse de 64 px sous son cadre. Le crédit obligatoire (licence ODbL) est repris dessous. */}
+            <div style={{ position: 'relative', overflow: 'hidden', minHeight: '360px', borderRadius: '2px' }}>
+              {c.carte && <iframe
+                title={`Localisation cabinet BITIE — ${c.ville}`}
+                src={c.carte}
+                style={{ width: '100%', height: 'calc(100% + 64px)', border: 'none', position: 'absolute', top: 0, left: 0, filter: 'hue-rotate(200deg) saturate(0.7) brightness(0.85)' }}
+                loading="lazy"
+              />}
+            </div>
+            {c.carte && (
+              <div style={{ textAlign: 'right', marginTop: '0.5rem' }}>
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.6rem', color: 'rgba(243,244,246,0.40)', textDecoration: 'none' }}>
+                  © OpenStreetMap
+                </a>
+              </div>
+            )}
           </div>
 
           <div>
