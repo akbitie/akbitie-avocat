@@ -1,5 +1,6 @@
 import React from 'react'
 import type { CoordonneesView } from '@/lib/contenu'
+import CarteOSM from './CarteOSM'
 
 export default function Contact({ c }: { c: CoordonneesView }) {
   return (
@@ -13,11 +14,11 @@ export default function Contact({ c }: { c: CoordonneesView }) {
                 crédit obligatoire (licence ODbL). Avant (corrigé le 16/12/2026), l'iframe dépassait de 64 px sous son
                 cadre : une fois la carte déplacée, les clics partaient vers ses liens cachés. */}
             <div style={{ position: 'relative', overflow: 'hidden', minHeight: '404px', borderRadius: '2px' }}>
-              {c.carte && <iframe
+              {c.carte && <CarteOSM
                 title={`Localisation cabinet BITIE — ${c.ville}`}
                 src={c.carte}
-                style={{ width: '100%', height: '100%', border: 'none', position: 'absolute', inset: 0, filter: 'hue-rotate(200deg) saturate(0.7) brightness(0.85)' }}
-                loading="lazy"
+                filtre="hue-rotate(200deg) saturate(0.7) brightness(0.85)"
+                differee
               />}
               {c.carte && (
                 <div style={{ position: 'absolute', left: 0, right: 0, bottom: '-1px', zIndex: 1, height: '45px', background: '#252b35', display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
